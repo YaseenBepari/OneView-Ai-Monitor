@@ -24,6 +24,16 @@ class Settings(BaseSettings):
     APP_NAME: str = "Cloud FinOps Intelligence Platform"
     APP_VERSION: str = "1.0.0"
 
+    # Twilio Integration
+    TWILIO_ACCOUNT_SID: str | None = None
+    TWILIO_API_KEY: str | None = None
+    TWILIO_API_SECRET: str | None = None
+    TWILIO_PHONE_NUMBER: str | None = None
+    NGROK_URL: str | None = None  # Needed for Twilio webhooks to reach localhost
+
+    # Gemini Integration
+    GEMINI_API_KEY: str | None = None
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
 

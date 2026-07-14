@@ -28,3 +28,12 @@ api_router.include_router(forecasts_router)
 api_router.include_router(anomalies_router)
 api_router.include_router(recommendations_router)
 api_router.include_router(trends_router.router, prefix="/costs", tags=["costs"])
+
+# Incident Voice Calling system
+from app.routes.incidents import router as incidents_router
+from app.routes.voice import router as voice_router
+from app.routes.thresholds import router as thresholds_router
+
+api_router.include_router(incidents_router)
+api_router.include_router(voice_router)
+api_router.include_router(thresholds_router)

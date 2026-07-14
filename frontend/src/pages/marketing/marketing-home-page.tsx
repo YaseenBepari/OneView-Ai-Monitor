@@ -85,7 +85,7 @@ export function MarketingHomePage() {
     <div className="bg-white text-slate-900 dark:bg-black dark:text-white selection:bg-blue-500/30">
 
       {/* ═══════════════════ HERO ═══════════════════ */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-4 pb-14 pt-20 sm:px-6 lg:pb-16 lg:pt-24">
+      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-x-clip px-4 pb-14 pt-20 sm:px-6 lg:pb-16 lg:pt-24">
         <div className="absolute inset-0 pointer-events-none z-0 hidden dark:block">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.03)_1px,transparent_0)] bg-[size:40px_40px]" style={{ maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)' }}></div>
         </div>
@@ -152,16 +152,16 @@ export function MarketingHomePage() {
             </div>
 
             {/* Right — API Health Monitor Preview (always dark) */}
-            <div className="relative w-full min-h-[450px] lg:min-h-[550px]">
+            <div className="relative w-full min-h-[520px] lg:min-h-[650px] animate-slide-in-right">
               {/* Main Monitor Card */}
-              <div className="absolute top-0 left-0 right-0 z-30">
+              <div className="absolute top-0 left-0 right-0 z-30 animate-hero-float">
                 <div className="bg-[#0A0A0A] border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl shadow-black/30 dark:shadow-black/60">
                   <div className="bg-neutral-900/80 border-b border-neutral-800 px-4 py-3 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex gap-1.5"><div className="w-2 h-2 rounded-full bg-[#ff5f57]"></div><div className="w-2 h-2 rounded-full bg-[#febc2e]"></div><div className="w-2 h-2 rounded-full bg-[#28c840]"></div></div>
                       <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest ml-2">API Health Monitor</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[10px] text-emerald-500 font-semibold"><div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>Live</div>
+                    <div className="flex items-center gap-1.5 text-[10px] text-emerald-500 font-semibold"><div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-glow-pulse"></div>Live</div>
                   </div>
                   <div className="p-4 space-y-2.5">
                     {[
@@ -197,25 +197,43 @@ export function MarketingHomePage() {
               </div>
 
               {/* Vault Health Runner */}
-              <div className="absolute bottom-24 -left-4 sm:-left-8 z-20 w-[70%]">
+              <div className="absolute bottom-24 -left-4 sm:-left-8 z-20 w-[70%] animate-hero-float-slow">
                 <div className="bg-[#080808] border border-neutral-800 rounded-xl overflow-hidden shadow-2xl shadow-black/40 dark:shadow-black/80">
                   <div className="bg-neutral-900/60 border-b border-neutral-800 px-3 py-2 flex items-center gap-2">
                     <div className="flex gap-1"><div className="w-1.5 h-1.5 rounded-full bg-neutral-700"></div><div className="w-1.5 h-1.5 rounded-full bg-neutral-700"></div><div className="w-1.5 h-1.5 rounded-full bg-neutral-700"></div></div>
                     <span className="text-[9px] font-bold text-neutral-600 uppercase tracking-widest"><Lock className="w-2.5 h-2.5 inline mr-1 -mt-0.5" />Vault Health Runner</span>
                   </div>
-                  <div className="p-3 font-mono text-[10px] sm:text-[11px] space-y-1.5 h-[100px] overflow-hidden relative">
-                    <div className="text-neutral-600">[vault] Incoming key registration...</div>
-                    <div className="text-neutral-400"><span className="text-blue-400">encrypt</span>(raw_key, AES-256-GCM)</div>
-                    <div className="text-emerald-500">OK Encrypted: <span className="text-neutral-500">sk-**************3xQ</span></div>
-                    <div className="text-neutral-600">[vault] Writing to secure storage...</div>
-                    <div className="text-emerald-400">OK Stored in org:prod-team (row_id: 7f2a)</div>
-                    <div className="text-amber-500">WARN Gemini Pro: <span className="text-neutral-400">429 - quota exceeded</span></div>
+                  <div className="p-3 font-mono text-[10px] sm:text-[11px] h-[100px] overflow-hidden relative">
+                    <div className="animate-scroll-logs space-y-1.5">
+                      {/* First copy */}
+                      <div className="text-neutral-600">[vault] Incoming key registration...</div>
+                      <div className="text-neutral-400"><span className="text-blue-400">encrypt</span>(raw_key, AES-256-GCM)</div>
+                      <div className="text-emerald-500">OK Encrypted: <span className="text-neutral-500">sk-**************3xQ</span></div>
+                      <div className="text-neutral-600">[vault] Writing to secure storage...</div>
+                      <div className="text-emerald-400">OK Stored in org:prod-team (row_id: 7f2a)</div>
+                      <div className="text-neutral-600">[rls] Policy check passed for user:admin</div>
+                      <div className="text-neutral-400"><span className="text-blue-400">validate</span>(provider_key: gemini-prod)</div>
+                      <div className="text-emerald-500">OK Claude Sonnet: <span className="text-neutral-500">200 OK – 89ms</span></div>
+                      <div className="text-amber-500">WARN Gemini Pro: <span className="text-neutral-400">429 – quota exceeded</span></div>
+                      <div className="text-neutral-600">[alert] Owner notified before quota exhaustion</div>
+                      {/* Duplicate copy for seamless loop */}
+                      <div className="text-neutral-600">[vault] Incoming key registration...</div>
+                      <div className="text-neutral-400"><span className="text-blue-400">encrypt</span>(raw_key, AES-256-GCM)</div>
+                      <div className="text-emerald-500">OK Encrypted: <span className="text-neutral-500">sk-**************3xQ</span></div>
+                      <div className="text-neutral-600">[vault] Writing to secure storage...</div>
+                      <div className="text-emerald-400">OK Stored in org:prod-team (row_id: 7f2a)</div>
+                      <div className="text-neutral-600">[rls] Policy check passed for user:admin</div>
+                      <div className="text-neutral-400"><span className="text-blue-400">validate</span>(provider_key: gemini-prod)</div>
+                      <div className="text-emerald-500">OK Claude Sonnet: <span className="text-neutral-500">200 OK – 89ms</span></div>
+                      <div className="text-amber-500">WARN Gemini Pro: <span className="text-neutral-400">429 – quota exceeded</span></div>
+                      <div className="text-neutral-600">[alert] Owner notified before quota exhaustion</div>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Quota Watchlist */}
-              <div className="absolute bottom-4 -right-2 sm:-right-6 z-40 w-[52%] sm:w-[48%]">
+              <div className="absolute bottom-4 -right-2 sm:-right-6 z-40 w-[52%] sm:w-[48%] animate-hero-float-alt">
                 <div className="bg-[#0A0A0A] border border-neutral-800 rounded-xl overflow-hidden shadow-2xl shadow-black/40 dark:shadow-black/70 backdrop-blur-sm">
                   <div className="bg-neutral-900/60 border-b border-neutral-800 px-3 py-2 flex items-center justify-between">
                     <span className="text-[9px] font-bold text-neutral-500 uppercase tracking-widest flex items-center gap-1.5"><Activity className="w-2.5 h-2.5" /> Quota Watchlist</span>
@@ -234,14 +252,14 @@ export function MarketingHomePage() {
               </div>
 
               {/* Floating alerts */}
-              <div className="absolute top-[42%] -left-2 sm:-left-6 z-50">
+              <div className="absolute top-[42%] -left-2 sm:-left-6 z-50 animate-float-badge-1">
                 <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-2.5 flex items-center gap-2 shadow-lg shadow-red-500/5 backdrop-blur-sm">
                   <div className="w-6 h-6 rounded-full bg-red-500/20 flex items-center justify-center shrink-0"><XCircle className="w-3.5 h-3.5 text-red-500" /></div>
                   <div><div className="text-[10px] font-bold text-red-400">Key Revoked</div><div className="text-[9px] text-neutral-500">ElevenLabs detected on GitHub</div></div>
                 </div>
               </div>
 
-              <div className="absolute top-[15%] -right-2 sm:-right-8 z-50">
+              <div className="absolute top-[15%] -right-2 sm:-right-8 z-50 animate-float-badge-2">
                 <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-2.5 flex items-center gap-2 shadow-lg shadow-emerald-500/5 backdrop-blur-sm">
                   <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0"><Shield className="w-3.5 h-3.5 text-emerald-500" /></div>
                   <div><div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">Vault Backup Ready</div><div className="text-[9px] text-neutral-500">Encrypted recovery package verified</div></div>

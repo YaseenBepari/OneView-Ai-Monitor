@@ -5,6 +5,7 @@ import logging
 from sqlalchemy import text
 
 from app.database.connection import Base, engine
+import app.database.incident_models  # noqa: F401 — register incident voice calling models
 
 
 logger = logging.getLogger("finops")
